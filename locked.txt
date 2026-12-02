@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+8796281e13f8492781a6dfec0cd0871be8064f2f5425d8cb1a1171903186442b  Theorems/ErdosDushnikMiller/A.lean
+0235037518e49f8f5817db9be7c749caef755d3b5afb737b8a38ec4f7df71e9e  Theorems/ErdosDushnikMiller/B.lean
+855cedf9f8788752d8094c021a9c3a61bac4577b57396fd1844b0bd9ba7f3e44  Theorems/ErdosDushnikMiller/Equiv.lean
