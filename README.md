@@ -1,27 +1,22 @@
-# <Theorem name>
+# Erdős–Dushnik–Miller theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Every infinite graph contains either a countably infinite independent set or a clique of the same cardinality as the whole graph (the partition relation `κ → (κ, ℵ₀)²`). The Lean statement holds in every universe.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Erdős–Dushnik–Miller theorem"; B. Dushnik and E. W. Miller, "Partially ordered sets", Amer. J. Math. 63 (1941) 600–610, Thm 5.22 (credited to Erdős).
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/ErdosDushnikMiller/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Mathlib has no partition calculus, so everything is proved from cardinal arithmetic and cofinality, by strong induction on the cardinal. **Regular case:** a maximal clique from Zorn's lemma, plus regularity. **Singular case:** either a bounded-degree level set of full size (using a maximal clique count) or a transfinite chain of length `cof κ` built with the induction hypothesis. Non-neighbour dependent choice gives an infinite independent set otherwise.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `zorn_subset`, `Cardinal.mul_lt_of_lt`, `Cardinal.mk_iUnion_le`, `Cardinal.card_iUnion_lt_iff_forall_of_isRegular`, `Cardinal.iSup_lt_of_lt_cof_ord`, `Ordinal.exists_ord_cof_eq`, `Cardinal.IsSingular`, `WellFounded.fix_eq`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
