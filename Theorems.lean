@@ -2,3 +2,4 @@
 import Theorems.ErdosDushnikMiller.A
 import Theorems.ErdosDushnikMiller.B
 import Theorems.ErdosDushnikMiller.Equiv
+import Theorems.ErdosDushnikMiller.Proof
