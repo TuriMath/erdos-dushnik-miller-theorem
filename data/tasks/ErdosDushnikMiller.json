@@ -1,0 +1,14 @@
+{
+  "slug": "ErdosDushnikMiller",
+  "issue": "TuriMath/erdos-dushnik-miller-theorem#1",
+  "tier": 3,
+  "source": "Dushnik & Miller, Partially ordered sets, Amer. J. Math. 63 (1941), Thm 5.22 (credited to Erdős); Wikipedia first sentence",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["zorn_subset", "Cardinal.mul_lt_of_lt", "Cardinal.add_lt_of_lt", "Cardinal.mk_biUnion_le", "Cardinal.mk_iUnion_le", "Cardinal.card_iUnion_lt_iff_forall_of_isRegular", "Cardinal.iSup_lt_of_lt_cof_ord", "Ordinal.exists_ord_cof_eq", "Cardinal.IsSingular", "WellFounded.fix_eq", "Cardinal.mk_range_eq_of_injective"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Holds in every universe u (A.Statement.{u}). Strong induction on the cardinal. Regular case: Zorn maximal clique plus regularity. Singular case: either a bounded-degree level set of full size (maximal clique count) or a transfinite chain of length cof kappa built with the induction hypothesis. Non-neighbour dependent choice gives an infinite independent set otherwise. No partition calculus in Mathlib; everything proved from cardinal arithmetic and cofinality."
+}
